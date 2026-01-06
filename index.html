@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【調査記録】</title>
+    <style>
+        body {
+            background-color: #f0f0f0;
+            color: #333;
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            transition: background 0.5s, color 0.5s;
+        }
+
+        /* 記事コンテンツ */
+        #content {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 { font-size: 1.5rem; color: #d00; }
+        .glitch { color: red; font-weight: bold; }
+        
+        /* 赤い部屋演出 */
+        #horror-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #900;
+            display: none;
+            z-index: 9999;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        /* 偽の広告ポップアップ */
+        #ad-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            background: white;
+            border: 5px solid red;
+            padding: 10px;
+            color: black;
+            display: none;
+            z-index: 10000;
+            box-shadow: 0 0 50px black;
+        }
+
+        .blood {
+            color: #ff0000;
+            font-family: serif;
+            font-size: 2rem;
+            animation: shake 0.1s infinite;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(2px, -2px); }
+            50% { transform: translate(-2px, 2px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #d00;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div id="content">
+    <h1>Robloxで急増中？謎の「Zxcvpn」を追う</h1>
+    <p>最近、Robloxの掲示板やSNSで囁かれている名前がある。それが<b>「Zxcvpn」</b>だ。</p>
+    <p>このIDを持つプレイヤーがサーバーに現れると、画面に不可解な広告が表示され、その後プレイヤーのデバイスが赤く染まると言われている。</p>
+    <p>目撃者の証言によると、被害者は最近急増しており、共通して「赤い部屋を見た」と話しているらしいが……。</p>
+    
+    <div id="trigger-area" style="height: 500px; border-top: 1px dashed #ccc; margin-top: 50px;">
+        <p style="text-align: center; color: #888;">（さらに詳しく調査する）</p>
+        <p id="glitch-text">彼らは皆、最後にこのサイトを見たという……。</p>
+    </div>
+</div>
+
+<!-- ホラー演出用 -->
+<div id="horror-overlay">
+    <div class="blood">あなたは、Zxcvpnを知っていますか？</div>
+    <div id="fake-error" style="font-family: monospace; margin-top: 20px;">SYSTEM ERROR: FILE_CORRUPTED_ZXCVPN</div>
+</div>
+
+<!-- 偽の広告 -->
+<div id="ad-popup">
+    <h2 style="font-size: 1rem; margin: 0;">ADVERTISEMENT</h2>
+    <hr>
+    <p style="font-weight: bold;">[限定無料] あなたのRobloxアカウントを保護します</p>
+    <img src="via.placeholder.com" alt="AD" style="width: 100%;">
+    <p style="font-size: 0.8rem;">クリックして詳細を確認...</p>
+    <button onclick="finalPhase()">閉じる</button>
+</div>
+
+<script>
+    // スクロール検知で演出開始
+    window.addEventListener('scroll', function() {
+        const trigger = document.getElementById('trigger-area');
+        const rect = trigger.getBoundingClientRect();
+        
+        if (rect.top < 300) {
+            startHorror();
+        }
+    });
+
+    function startHorror() {
+        // 文字の書き換え
+        document.body.style.backgroundColor = "#222";
+        document.body.style.color = "#800";
+        document.getElementById('glitch-text').innerText = "もう逃げられない。";
+
+        // 3秒後に赤い部屋へ
+        setTimeout(() => {
+            document.getElementById('horror-overlay').style.display = 'flex';
+            // 偽広告の表示
+            setTimeout(() => {
+                document.getElementById('ad-popup').style.display = 'block';
+            }, 1500);
+        }, 2000);
+    }
+
+    function finalPhase() {
+        // 広告を閉じようとすると発動
+        document.getElementById('ad-popup').innerHTML = "<h1 class='blood'>次は、あなた。</h1>";
+        document.body.style.overflow = "hidden";
+        
+        // 激しいフラッシュ演出（ブラウザ負荷に注意）
+        let toggle = true;
+        setInterval(() => {
+            document.getElementById('horror-overlay').style.backgroundColor = toggle ? "#ff0000" : "#440000";
+            toggle = !toggle;
+        }, 50);
+    }
+</script>
+
+</body>
+</html>
